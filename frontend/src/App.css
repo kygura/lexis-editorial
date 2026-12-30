@@ -1056,13 +1056,34 @@ button {
 .lx-guide {
   position: relative;
   width: min(940px, 100%);
-  max-height: calc(100vh - 32px);
+  /* Fit the scrim, not 100vh: phones count the area behind the browser bars in vh. */
+  max-height: 100%;
   overflow-y: auto;
-  padding: clamp(22px, 4vw, 44px);
+  --guide-pad: clamp(22px, 4vw, 44px);
+  /* Top space sits on the eyebrow, so the sticky close button can reach the corner. */
+  padding: 0 var(--guide-pad) var(--guide-pad);
   background: var(--paper);
   border: 1px solid var(--paper-edge);
   box-shadow: var(--float-shadow);
   animation: lx-rise 0.18s ease;
+}
+
+/* Sticky, so the button stays in reach while the guide scrolls. */
+.lx-guide > .lx-close {
+  position: sticky;
+  top: 4px;
+  right: auto;
+  z-index: 1;
+  float: right;
+  width: 44px;
+  height: 44px;
+  margin: 4px calc(4px - var(--guide-pad)) 0 8px;
+  padding: 0;
+  background: var(--paper);
+}
+
+.lx-guide > .lx-eyebrow {
+  margin-top: var(--guide-pad);
 }
 
 .lx-guide-title {
